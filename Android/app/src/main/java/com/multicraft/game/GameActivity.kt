@@ -80,6 +80,7 @@ class GameActivity : SDLActivity() {
 	private var isExtract: Boolean = false
 	private var messageReturnValue = ""
 	private var hasKeyboard = false
+	private lateinit var pvpOverlay: PvpOverlay
 	override fun getLibraries() = arrayOf("MultiCraft")
 
 	override fun getMainSharedObject() =
@@ -363,6 +364,10 @@ class GameActivity : SDLActivity() {
 			splashView?.let { view ->
 				(view.parent as? ViewGroup)?.removeView(view)
 				splashView = null
+			}
+			if (!::pvpOverlay.isInitialized) {
+				pvpOverlay = PvpOverlay(this)
+				pvpOverlay.attach()
 			}
 		}
 	}
